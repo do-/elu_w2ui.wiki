@@ -1,7 +1,7 @@
 =Словари для списков выбора=
-* [[dia2w2uiVoc]]
-* [[dia2w2uiDrop]]
-* [[add_vocabularies]]
+* [[add_vocabularies]] - клиентский аналог [http://eludia.ru/wiki/Add_vocabularies серверной add_vocabularies]
+* dia2w2uiVoc - лучше не использовать
+* dia2w2uiDrop - лучше не использовать
 
 =Формы=
 * [[w2reform]]
