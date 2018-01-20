@@ -1,6 +1,6 @@
 Это клиентский аналог [http://eludia.ru/wiki/Add_vocabularies серверной add_vocabularies]. 
 
-Функция предназначена для перевода наборов справочных записей:
+Функция предназначена для перевода предварительно загружаемых наборов справочных записей:
 * из формата [http://eludia.ru/wiki/Sql_select_vocabulary словарей Dia.pm] (id/label)
 * в формат [http://w2ui.com/web/docs/1.5/form/fields-list списочных полей w2ui] (id/text)
 и их дополнительной индексации.
