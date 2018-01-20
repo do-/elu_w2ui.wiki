@@ -6,7 +6,7 @@
   <span
 	data-popup-width=600
 	data-popup-height=220
-	data-popup-title='Добавление файлов к обращению'
+	data-popup-title='Форма создания чего-то нового'
   >
     <div class="w2ui-reset w2ui-form" style="margin:8px 0 0 0;">
       ...
