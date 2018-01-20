@@ -1,7 +1,7 @@
 =Словари для списков выбора=
-* [[add_vocabularies]] - клиентский аналог [http://eludia.ru/wiki/Add_vocabularies серверной add_vocabularies]
+* [[add_vocabularies]] - переходник для предварительно загружаемых списочных полей
+* [[dia2w2uiDrop]] - переходник для динамически загружаемых списочных полей
 * dia2w2uiVoc - лучше не использовать
-* dia2w2uiDrop - лучше не использовать
 
 =Формы=
 * [[w2reform]]
