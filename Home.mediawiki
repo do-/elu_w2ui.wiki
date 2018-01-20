@@ -4,9 +4,9 @@
 * dia2w2uiVoc - лучше не использовать
 
 =Формы=
-* [[w2reform]]
-* [[normalizeValue]]
-* [[w2obj.form.prototype.values]]
+* [[w2reform]] - пересоздание формы ввода
+* [[w2form.values]] - получение набора нормализованных значений полей формы
+* normalizeValue - вспомогательная функция
 
 =Таблицы=
 * [[dia2w2uiRecords]]
