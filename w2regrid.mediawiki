@@ -3,4 +3,4 @@
 Отличия: 
 
 * если на текущей странице уже есть таблица с таким именем - [http://w2ui.com/web/docs/1.5/common.destroy удаляет] её во избежание конфликтов;
-* если определена опция [http://w2ui.com/web/docs/1.5/w2grid.url url] (то есть таблица динамическая), а [2ui.com/web/docs/1.5/w2grid.onLoad onLoad] пусто, то туда подставляется [[dia2w2ui]].
+* если определена опция [http://w2ui.com/web/docs/1.5/w2grid.url url] (то есть таблица динамическая), а [http://w2ui.com/web/docs/1.5/w2grid.onLoad onLoad] пусто, то туда подставляется [[dia2w2ui]].
