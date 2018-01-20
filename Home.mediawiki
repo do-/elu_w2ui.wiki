@@ -16,7 +16,7 @@
 * [[w2grid.saveAsXLS]] - экспорт в MS Excel
 
 =Popup=
-* [[w2uppop]]
+* [[w2uppop]] - показ popup-окна
 
 =Прочее=
-* [[unlockAll]]
+* unlockAll - отмена всех [http://w2ui.com/web/docs/1.5/w2utils.lock w2utils.lock()] в окне
