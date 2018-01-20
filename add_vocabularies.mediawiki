@@ -1,0 +1,57 @@
+Это клиентский аналог [http://eludia.ru/wiki/Add_vocabularies серверной add_vocabularies]. 
+
+Функция предназначена для перевода наборов справочных записей:
+* из формата Dia.pm (id/label)
+* в формат w2ui (id/text)
+и их дополнительной индексации.
+
+Пример:
+
+<pre>
+            add_vocabularies (data, {
+                voc_commissioning_act_status: {},
+                voc_act_types: {},
+                voc_act_call_types: {},
+                voc_payment_status: {},
+                voc_contract_type: {},
+                voc_contract_wf: {},
+                voc_contract_conclusion_basis: {},
+                orgs_municipal: {},
+                voc_amendment_types: {},
+                voc_work_type_groups: {},
+                voc_work_prj_status: {},
+            })
+</pre>
+
+Наборы опций пусты, значение имеют только имена справочников.
+
+Они должны соответствовать полям <code>data</code>, заранее заполненным массивами словарных значений вида:
+
+<pre>
+  [
+    {id: 1, label: "one"},
+    {id: 2, label: "two"},
+    ...
+    {id: 10, label: "ten"},
+  ]
+</pre>
+
+Каждый такой массив <code>add_vocabularies</code> превращает в объект вида
+
+<pre>
+  {
+    1: "one",
+    2: "two",
+    ...
+    10: "ten",
+    items: [
+      {id: 1, text: "one"},
+      {id: 2, text: "two"},
+      ...
+      {id: 10, text: "ten"},
+    ]
+</pre>
+
+Таким образом, после обработки поля <code>voc_some_thing</code> для [http://w2ui.com/web/docs/1.5/form/fields-list списочных полей w2ui] можно использовать <code>data.voc_some_thing.items</code>. 
+
+Кроме того, для каждого значения <code>id</code> данного справочника соответствующую надпись можно получить как <code>data.voc_some_thing [id]</code>.
