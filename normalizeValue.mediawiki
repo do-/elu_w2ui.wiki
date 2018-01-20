@@ -1,0 +1,25 @@
+Функция, приводящая переданное значение к каноническому виду для заданного типа поля ввода.
+
+Правила нормализации описаны для [[w2form.values]].
+
+Непосредственно данная функция используется редко, но может пригодиться, например, для поддержки редактируемых полей в таблицах:
+
+<pre>
+
+    $(w2ui ['main'].el ('main')).w2regrid ({ 
+      ...
+        onChange: $_DO.patch_weekly_lift_report_works,
+      ...
+    }
+ 
+    ...
+ 
+    $_DO.patch_weekly_lift_report_works = function (e) {
+        var grid = this
+        var col = grid.columns [e.column]
+ 
+        var v = normalizeValue (e.value_new, col.editable.type)
+ 
+    // ... дальше - query с использованием полученного v
+ 
+</pre>
