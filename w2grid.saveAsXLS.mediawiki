@@ -1,0 +1,12 @@
+Экспорт содержимого [http://w2ui.com/web/docs/1.5/grid w2grid] с экрана в MS Excel, как в [http://eludia.ru/wiki/$_SKIN#XL Eludia.pm], однако вообще без серверного программирования:
+
+<pre>
+  $(w2ui ['main'].el ('main')).w2regrid ({ 
+    name: 'lift_worksGrid', 
+    toolbar: {
+      items: [
+        {type: 'button', id: 'printButton', caption: 'MS Excel', onClick: function (e) {this.owner.saveAsXLS ()}},
+  ...
+</pre>
+
+Реализация в основном аналогична [https://github.com/do-/elu.js/wiki/$.saveAsXLS $.saveAsXLS] из elu.js с тем отличием, что данные берутся не из HTML-таблицы, а из объекта w2grid. В частности, если таблица динамическая и отображена часть данных, то <code>w2grid.saveAsXLS<code> самостоятельно инициирует все недостающие запросы.
