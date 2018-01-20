@@ -1,0 +1,10 @@
+Функция, предназначенная для формирования значения [http://w2ui.com/web/docs/1.5/w2grid.records w2grid.records] из формата, характерного для [http://eludia.ru/wiki/Sql#.D0.A1.D0.BF.D0.B8.D1.81.D0.BE.D0.BA_.D0.BE.D0.B1.D1.89.D0.B5.D0.B3.D0.BE_.D0.B2.D0.B8.D0.B4.D0.B0 Dia.pm]:
+
+<pre>
+  data.contract_files = dia2w2uiRecords (data.contract_files)
+</pre>
+
+Преобразование данных аналогично [[dia2w2ui]], только:
+
+* в данном случае нет полей, связанных с нарезкой/листанием (<code>cnt</code>, <code>portion</code>);
+* строка итогов - это не отдельный объект, а последний элемент списка в том случае, если у него определено поле <code>is_total</code> (автоматически добавляемое на сервере при использовании [http://eludia.ru/wiki/Add_totals add_totals]).
