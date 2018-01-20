@@ -1,0 +1,38 @@
+Модифицированный [http://w2ui.com/web/docs/1.5/popup $().w2popup(options)] с упрощённым набором параметров.
+
+Допустим, в jQuery-объект view загружен HTML следующего вида:
+
+<pre>
+  <span
+	data-popup-width=600
+	data-popup-height=220
+	data-popup-title='Добавление файлов к обращению'
+  >
+    <div class="w2ui-reset w2ui-form" style="margin:8px 0 0 0;">
+      ...
+      <div class="w2ui-buttons">
+        <progress style="width:440px;display:none"/>
+        <button class=w2ui-btn name=update>Сохранить</button>
+      </div>
+    </div>
+  </span>
+</pre>
+
+Тогда вызов
+
+<pre>
+        $(view).w2uppop ({}, function () {
+ 
+            $('#w2ui-popup .w2ui-form').w2reform ({
+                name: 'some_form',
+                fields: [
+                  // ...
+                ],
+            })
+ 
+            clickOn ($('#w2ui-popup button'), $_DO.update_...)
+ 
+        })
+</pre>
+
+отобразит на экране popup с заданными (в HTML) размерами и заголовком и сразу запустит callback-функцию, которая создаст там форму и назначит обработчик на кнопку.
