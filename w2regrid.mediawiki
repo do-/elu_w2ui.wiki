@@ -8,8 +8,14 @@
 * если не определён <code>$_REQUEST.id</code> (то есть таблица расположена на экране-реестре) и отсутствует опция <code>onDblClick</code>, туда проставляется обработчик, который открывает URL <code>/$_REQUEST.type/{uuid}</code> (карточка того же типа, что реестр;
 * если в описании колонки задан параметр <code>voc</code>, значением которого является js-объект (в норме — созданный [[add_vocabularies]]), то функция <code>render</code> определяется таким образом, чтобы использовать его в качестве словаря данных. Например:
 
- {field: "id_role", caption: "Роль", voc: data.roles},
+ {field: "id_role", caption: "Роль", voc: data.roles}
 
 вместо 
 
- {field: "id_role", caption: "Роль", render: function (i) {return data.roles [i.id_role] }},
+ {field: "id_role", caption: "Роль", render: function (i) {return data.roles [i.id_role] }}
+
+Если значение поля является массивом id (то есть поле многозначное и на форме ввода ему соответствует <code>enum<code>), то текст формируется тоже по словарю; строки сортируются и склеиваются через запятую.
+
+Параметр <code>voc</code> можно использовать и в качестве источника данных для редактируемых полей:
+
+ {field: "id_role", caption: "Роль", voc: data.roles, editable: {type: 'list'}} // items вычисляется автоматически
