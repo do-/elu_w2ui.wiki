@@ -30,7 +30,8 @@
 <pre>
   [
     {id: 1, label: "one"},
-    {id: 2, label: "two"},
+    {id: 2, label: "two", fake: 1},
+    {id: 3, label: "three"},
     ...
     {id: 10, label: "ten"},
   ]
@@ -40,18 +41,22 @@
 
 <pre>
   {
-    1: "one",
-    2: "two",
-    ...
-    10: "ten",
     items: [
       {id: 1, text: "one"},
-      {id: 2, text: "two"},
+           // id=2 отсутствует, поскольку было помечено fake=1...
+      {id: 3, text: "three"},
       ...
       {id: 10, text: "ten"},
-    ]
+    ],
+    1: "one",
+    2: "two", // ...однако в словаре id=2 присутствует
+    3: "three",
+    ...
+    10: "ten",
 </pre>
 
-Таким образом, после обработки поля <code>voc_some_thing</code> для list и enum w2ui можно использовать <code>data.voc_some_thing.items</code>. 
+Таким образом, после обработки поля <code>voc_some_thing</code> для <code>list</code> и enum <code>w2ui</code> можно использовать <code>data.voc_some_thing.items</code>. 
 
 Кроме того, для каждого значения <code>id</code> данного справочника соответствующую надпись можно получить как <code>data.voc_some_thing [id]</code>.
+
+Отметим обработку записи с логически истинным значением поля <code>fake<code> в вышеприведённом примере: она исключается из <code>list</code>, но присутствует в словаре. Таким образом помечаются строки справочников, которые нельзя использовать для ввода новых данных, но можно встретить в архивных записях.
