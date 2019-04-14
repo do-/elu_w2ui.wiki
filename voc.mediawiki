@@ -11,6 +11,7 @@
 ** multiselect - по умолчанию: true
 ** toolbar
 ** url
+** limit
 ** searches
 ** columns - по умолчанию:
  [{
