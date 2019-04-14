@@ -1,0 +1,41 @@
+* gridID - id w2grid
+* form - id w2form (необязательно) 
+* fieldID - id поля куда возращается результат
+* selected - Список выбраных элементов
+* title - Заголовок
+* columns - Колонки таблицы см w2ui grid. По умолчанию:
+ [{
+  field   : 'label',
+  caption : '',
+  size    : '100%'
+ }]
+* toolbar - Тулбар таблицы, см. w2ui toolbar
+* fieldLabelKey - Ключ поля text. По умолчанию: label
+* recordsKey - Ключ поля id, также используется как recid для w2grid. По умолчанию: id
+* multiselect - Множественый выбор. По умолчанию: true
+* url - url источника данных,
+* searches - список полей для поиска см w2grid searches
+
+Пример:
+  {
+    field   : 'juridical_address_fias_guid',
+    type    : 'voc',
+    options : {
+      title      : 'Адресный классификатор ФИАС',
+      url        : '/_back/?type=fias&id_fias_type=8&part=list',
+      recordsKey : 'fias',
+      selected   : [],
+      form       : 'org_form',
+      multiselect: false,
+      fieldID    : 'juridical_address_fias_guid',
+      fieldLabelKey: 'label_full',
+      searches: [
+        { field: 'label_full', caption: 'Адрес', type: 'text'}
+      ],
+      columns    : [
+        { field: 'label_full', caption: 'Адрес', size: 650 }
+      ],
+      limit      : 250,
+      maxWidth   : 650,
+    }
+  }
