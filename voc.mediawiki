@@ -1,20 +1,23 @@
+Тип поля, аналогичный [http://w2ui.com/web/docs/1.5/form/fields-enum enum], но с выбором из w2grid.
+
 * gridID - id w2grid
 * form - id w2form (необязательно) 
-* fieldID - id поля куда возращается результат
-* selected - Список выбраных элементов
+* fieldID - id поля, куда возвращается результат
+* selected - Список выбранных элементов
 * title - Заголовок
-* columns - Колонки таблицы см w2ui grid. По умолчанию:
+* fieldLabelKey - Ключ поля text. По умолчанию: label
+* recordsKey - Ключ поля id, также используется как recid для w2grid. По умолчанию: id
+* опции w2grid:
+** multiselect - по умолчанию: true
+** toolbar
+** url
+** searches
+** columns - по умолчанию:
  [{
   field   : 'label',
   caption : '',
   size    : '100%'
  }]
-* toolbar - Тулбар таблицы, см. w2ui toolbar
-* fieldLabelKey - Ключ поля text. По умолчанию: label
-* recordsKey - Ключ поля id, также используется как recid для w2grid. По умолчанию: id
-* multiselect - Множественый выбор. По умолчанию: true
-* url - url источника данных,
-* searches - список полей для поиска см w2grid searches
 
 Пример:
   {
