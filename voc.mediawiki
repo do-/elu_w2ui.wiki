@@ -7,7 +7,7 @@
 * title - Заголовок
 * fieldLabelKey - Ключ поля text. По умолчанию: label
 * recordsKey - Ключ поля id, также используется как recid для w2grid. По умолчанию: id
-* опции w2grid:
+* [http://w2ui.com/web/docs/1.5/grid/properties опции w2grid]:
 ** multiselect - по умолчанию: true
 ** toolbar
 ** url
