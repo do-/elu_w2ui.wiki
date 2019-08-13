@@ -1,0 +1,7 @@
+Если popup-окно отправляет на сервер AJAX-запрос, создающий новую запись, часто требуется сразу открыть соответствующую страницу.
+
+Однако непосредственно функцию [https://github.com/do-/elu.js/wiki/open_tab open_tab] здесь применять, к сожалению, нельзя: <code>window.open</code> по ходу обработки AJAX-ответа по умолчанию считается мошенническим и глушится браузером. Но если скомбинировать его с асинхронным w2confirm, эта проблема снимается:
+
+  data = await response ({type: 'planned_examinations', action: 'create'}, {data: v})	
+  w2_close_popup_reload_grid ()
+  w2_confirm_open_tab ('Проверка создана. Открыть её страницу?', '/planned_examination/' + data.id)
