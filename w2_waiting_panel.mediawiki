@@ -35,3 +35,17 @@
         	)
         )},
     })
+
+Итак, <code>my_layout_block_first_tab</code> будет загружен в панель, видимую на экране и содержащую индикатор загрузки, который установил предшествующий <code>lock ()</code>. Соответственно, презентационная часть блока должна убрать затемнение и заполнить панель своим содержимым. Для этого можно найти в <code>w2ui</code> layout и панель явно по именам — тогда необходимо прописывать их в коде.
+
+А можно воспользоваться <code>w2_waiting_panel</code>, которая найдёт панель как раз по индикатору ожидания, подготовит её и выдаст соответствующий <code>DIV</code>:
+
+  $_DRAW.my_layout_block_first_tab= async function (data) {
+    $(w2_waiting_panel ()).w2regrid ({ 
+    ...// это типовой вариант для таблиц 
+
+  $_DRAW.my_layout_block_first_tab= async function (data) {
+    var $panel = $(w2_waiting_panel ())
+    await to_fill ('my_layout_block_first_tab', data.item, $panel)
+    $panel.w2reform ({
+    ...// а это — для форм ввода
