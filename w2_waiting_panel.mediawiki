@@ -12,3 +12,26 @@
     $_LOCAL.set ('my_layout_block.active_tab', name)
     show_block (name)
   }
+
+Которая инициируется как собственно при click'е, так и при отрисовке блока — с эмуляцией click'а по умолчанию:
+
+    $panel.w2relayout ({    
+        name: 'my_layout',        
+        panels: [            
+            {type: 'main', size: 800,            
+                tabs: {
+                    tabs: [
+                        {id: 'my_layout_block_first_tab', caption: '...'},
+                        //...
+                    ].filter (not_off),
+                    onClick: $_DO.choose_tab_my_layout_block 
+                }                            
+            },            
+        ],        
+        onRender: function (e) {e.done (() => 
+        	this.get ('main').tabs.click (
+        		$_LOCAL.get ('my_layout_block.active_tab') 
+        		|| 'my_layout_block_first_tab'
+        	)
+        )},
+    })
