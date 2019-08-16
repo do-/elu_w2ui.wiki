@@ -1,0 +1,26 @@
+Данная асинхронная функция реализует следующий сценарий:
+* находит на экране w2ui popup
+** в нём — форму ввода
+*** там — первое поле типа <code>file</code>
+* подсчитывает суммарную длину содержащихся там файлов;
+* визуально оформляет отправку:
+** блокирует форму;
+** скрывает кнопки; 
+** показывает элемент <code>progress</code>;
+* отправляет все файлы методом [https://github.com/do-/elu.js/wiki/Base64file.upload Base64file.upload]
+** используя переданные параметры;
+** отмечая процент загрузки на <code>progress</code>.
+
+Перед отправкой всем файлам с неопределённым MIME-типом проставляется <code>application/octet-stream</code>.
+
+По окончании процедуры popup остаётся заблокированным: как именно обновлять экран — дело вызывающего блока.
+
+Пример:
+
+    var v = w2_popup_form ().values ()
+    if (v.number_  == null) die ('number_', 'Укажите, пожалуйста, номер документа')
+    if (v.date_    == null) die ('date_', 'Укажите, пожалуйста, дату документа')
+    // ... прочие проверки
+    let data = await response ({type: 'precepts', action: 'create', id: null}, {data: v})           
+    await w2_upload_files_from_popup ({type: 'precept_files', data: {uuid_precept: data.id}})    
+    w2_close_popup_reload_grid ()
