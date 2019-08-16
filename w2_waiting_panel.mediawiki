@@ -1,39 +1,17 @@
 При использовании elu с w2ui каждый [https://github.com/do-/elu.js/wiki/show_block блок] загружается, как правило, либо в popup, либо на панель [http://w2ui.com/web/docs/1.5/layout layout]'а.
 
-В последнем случае, как положено в AJAX-интерфейсах, панель желательно предварительно очистить, затемнить и повесить на неё индикатор ожидания. Визуальная часть этой работы выполняется в [http://w2ui.com/web/docs/1.5/w2layout.lock <code>w2layout.lock</code>].
-
-Как правило, elu / w2ui блок, отображающий layout, определяет процедуру выбора его закладки:
-
-  $_DO.choose_tab_my_layout_block = function (e) {
-    let name = e.tab.id    
-    let l = this.owner        
-    l.content ('main', '')
-    l.lock    ('main', 'Загрузка...', true)
-    $_LOCAL.set ('my_layout_block.active_tab', name)
-    show_block (name)
-  }
-
-Которая инициируется как собственно при click'е, так и при отрисовке блока — с эмуляцией click'а по умолчанию:
+В последнем случае, как положено в AJAX-интерфейсах, панель желательно предварительно очистить, затемнить и повесить на неё индикатор ожидания. Визуальная часть этой работы выполняется в [http://w2ui.com/web/docs/1.5/w2layout.lock <code>w2layout.lock</code>], вызываемом автоматически из-под обработчика, назначенного [[w2relayout]].
 
     $panel.w2relayout ({    
         name: 'my_layout',        
         panels: [            
             {type: 'main', size: 800,            
-                tabs: {
-                    tabs: [
-                        {id: 'my_layout_block_first_tab', caption: '...'},
-                        //...
-                    ].filter (not_off),
-                    onClick: $_DO.choose_tab_my_layout_block 
-                }                            
+                tabs: [
+                    {id: 'my_layout_block_first_tab', caption: '...'},
+                    //...
+                ].filter (not_off),
             },            
         ],        
-        onRender: function (e) {e.done (() => 
-        	this.get ('main').tabs.click (
-        		$_LOCAL.get ('my_layout_block.active_tab') 
-        		|| 'my_layout_block_first_tab'
-        	)
-        )},
     })
 
 Итак, <code>my_layout_block_first_tab</code> будет загружен в панель, видимую на экране и содержащую индикатор загрузки, который установил предшествующий <code>lock ()</code>. Соответственно, презентационная часть блока должна убрать затемнение и заполнить панель своим содержимым. Для этого можно найти в <code>w2ui</code> layout и панель явно по именам — тогда необходимо прописывать их в коде.
