@@ -2,6 +2,7 @@
 
 Если на текущей странице уже есть форма с таким именем - [http://w2ui.com/web/docs/1.5/common.destroy удаляет] её во избежание конфликтов.
 
-Кроме того, доопределяет опцию <code>onRefresh</code> таким образом, что:
+Кроме того, опция <code>onRefresh</code> доопределяется таким образом, что:
 * значения полей <code>date</code> и <code>datetime</code>, имеющие js-тип <code>Date</code>, приводятся к формату ДД.ММ.ГГГГ;
-* для всех кнопок в её области <code>.w2ui-buttons</code> пересчитывается видимость в соответствии с атрибутами <code>data-on</code> / <code>data-off</code>.
+* для полей <code>checkbox</code> применяется установленное значение опции <code>disabled</code> (чего не происходит в w2ui по умолчанию);
+* для всех кнопок в области <code>.w2ui-buttons</code> пересчитывается видимость в соответствии с [https://github.com/do-/elu.js/wiki/to_fill#dataoff__dataon__dataroles_ атрибутами <code>data-on</code> / <code>data-off</code>].
