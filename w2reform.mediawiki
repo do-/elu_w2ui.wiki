@@ -7,13 +7,14 @@
  fields : [                                
   //...
   {name: 'isfulfiledprecept', type: 'list',  options: {items: [
-   {id: 0, text: 'Не исполнено'},
-   {id: 1, text: 'Исполнено'},
-  ]},
-  onChange: (v) => {
-   $('#span_actualfulfiledpreceptdate').toggle (!!v)
-   $('#actualfulfiledpreceptdate:visible').focus ()				
-  }},                    
+     {id: 0, text: 'Не исполнено'},
+     {id: 1, text: 'Исполнено'},
+    ]},
+    onChange: (v) => {
+      $('#span_actualfulfiledpreceptdate').toggle (!!v)
+     $('#actualfulfiledpreceptdate:visible').focus ()				
+    }
+  }                    
  ],
 
 Кроме того, опция <code>onRefresh</code> доопределяется таким образом, что:
