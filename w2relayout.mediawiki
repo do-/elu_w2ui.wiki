@@ -20,6 +20,6 @@
                 {type: 'main', size: 400, tabs: [
                     {id: 'precept_common',  caption: 'Общие'},
                     {id: 'precept_files',   caption: 'Файлы'},
-		].filter (not_off)},                				
+                ].filter (not_off)},                				
             ],            
         })
