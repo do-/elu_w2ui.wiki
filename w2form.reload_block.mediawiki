@@ -1,6 +1,6 @@
 Допустим, в системе реализован UI-[https://github.com/do-/elu.js/wiki/show_block блок]:
 * показывающий [[w2reform форму|ввода]]
-* сгенерированную [[https://github.com/do-/elu.js/wiki/to_fill по шаблону]]
+* сгенерированную [https://github.com/do-/elu.js/wiki/to_fill по шаблону]
 * на одной из панелей [[w2relayout|layout]]'а
 ** которая определяется по [[w2_waiting_panel|индикатору ожидания]].
 
