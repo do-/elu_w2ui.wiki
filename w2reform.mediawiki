@@ -74,7 +74,7 @@
     }
   }              
 </pre>
-      
+
 =Режимы чтения и редактирования=
 
 Если <code>onRefresh</code> в опциях отсутствует и при этом определено <code>$_SESSION.get ('__read_only')</code>, то <code>onRefresh</code>:
