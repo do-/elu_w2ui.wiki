@@ -14,7 +14,18 @@
 
 Поэтому для <code>w2reform</code> опцию <code>fields</code> можно вообще не указывать — список полей будет построен по имеющемуся набору <code>INPUT</code>'ов и <code>TEXTAREA</code>.
 
+==Атрибуты HTML5==
+
 ==field_options==
+
+Разумеется, некоторые детали можно задать только в js-аргументах. Для этого введена компонента <code>field_options</code>, где наборы опций устанавливаются для полей по именам:
+
+ field_options : {
+  smallbusiness: {items: [
+   {id: 0, text: 'Нет'},
+   {id: 1, text: 'Да'}
+  ]},
+ }
 
 =field.onChange=
 
