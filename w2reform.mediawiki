@@ -31,10 +31,12 @@
 
 Поэтому для <code>w2reform</code> опцию <code>fields</code> можно вообще не указывать — список полей будет построен по имеющемуся набору <code>INPUT</code>'ов и <code>TEXTAREA</code>.
 
+Если список <code>fields</code> указан, однако в нём не упомянуты имеющиеся <code>INPUT TYPE="hidden"</code> — они будут добавлены автоматически.
+
 ==Атрибуты HTML5==
 
 При импорте полей учитываются следующие атрибуты:
-* <code>required</code> порождает опцию <code>required</code>;
+* <code>required</code> порождает w2ui-опцию <code>required</code>;
 * <code>min</code> и <code>max</code> транслируются соответственно либо в <code>min</code> и <code>max</code>, либо в <code>start</code> и <code>end</code>: в зависимости от того, имеет ли значение формат <code>YYYY-MM-DD</code>.
 
 ==field_options==
