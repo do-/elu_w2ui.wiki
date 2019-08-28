@@ -16,6 +16,10 @@
 
 ==Атрибуты HTML5==
 
+При импорте полей учитываются следующие атрибуты:
+* <code>required<code> порождает опцию <code>required<code>;
+* <code>min<code> и <code>max<code> транслируются соответственно либо в <code>min<code> и <code>max<code>, либо в <code>start<code> и <code>end<code>: в зависимости от того, имеет ли значение формат <code>YYYY-MM-DD<code>.
+
 ==field_options==
 
 Разумеется, некоторые детали можно задать только в js-аргументах. Для этого введена компонента <code>field_options</code>, где наборы опций устанавливаются для полей по именам:
