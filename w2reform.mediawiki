@@ -62,19 +62,15 @@
 
 Обрабатывается дополнительная опция <code>onChange</code> для полей: в отличие от <code>onChange</code> уровня формы она получает на вход компоненту <code>id</code> вновь устанавливаемого значения, то есть то, что обычно нужно для переключения видимости зависимых областей:
 
- fields : [                                
-  //...
-  {name: 'isfulfiledprecept', type: 'list',  
-    options: {items: [
+  {... items: [
      {id: 0, text: 'Не исполнено'},
      {id: 1, text: 'Исполнено'},
-    ]},
+    ],
     onChange: (v) => {
       $('#span_actualfulfiledpreceptdate').toggle (!!v)
       $('#actualfulfiledpreceptdate:visible').focus ()				
     }
   }                    
- ],
 
 Кроме того, опция <code>onRefresh</code> доопределяется таким образом, что:
 * значения полей <code>date</code> и <code>datetime</code>, имеющие js-тип <code>Date</code>, приводятся к формату ДД.ММ.ГГГГ;
