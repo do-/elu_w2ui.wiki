@@ -1,9 +1,11 @@
 Выдаёт набор значений полей заданной формы, пригодный для отправки на сервер.
 
+Результат имеет тот же тип, что у функции [https://github.com/do-/elu.js/wiki/values values] из elu.js. Соответственно, может быть очищен и проверен при помощи <code>.actual ().validated ()</code>:
+
 Пример:
 
 <pre>
- var data = w2ui ['contract_work_photo_new_form'].values ()
+ let v = w2_panel_form ().values ().actual ().validated ()
 </pre>
 
 Отличия от содержимого [http://w2ui.com/web/docs/1.5/w2form.record w2form.record]:
