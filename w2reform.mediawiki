@@ -37,7 +37,8 @@
 
 При импорте полей учитываются следующие атрибуты:
 * <code>required</code> порождает w2ui-опцию <code>required</code>;
-* <code>min</code> и <code>max</code> транслируются соответственно либо в <code>min</code> и <code>max</code>, либо в <code>start</code> и <code>end</code>: в зависимости от того, имеет ли значение формат <code>YYYY-MM-DD</code>.
+* <code>min</code> и <code>max</code> транслируются соответственно либо в <code>min</code> и <code>max</code>, либо в <code>start</code> и <code>end</code>: в зависимости от того, имеет ли значение формат <code>YYYY-MM-DD</code>;
+* если установлен <code>type=date</code>, он удаляется и для соответствующего w2ui-поля устанавливается тип <code>date</code> (если он ещё не вычислен по <code>min/max</code>).
 
 ==field_options==
 
@@ -49,16 +50,6 @@
    {id: 1, text: 'Да'}
   ]},
  }
-
-==record._fields==
-
-Помимо HTML и собственных опций, <code>w2reform</code> использует волшебное поле <code>_fields</code> в переданном наборе данных. Если оно установлено и имеет вид
-
- {
-  dt_field: {TYPE: "date" ...}
- }...
-
-то для поля <code>dt_field</code> будет выбран w2ui-тип <code>date</code>.
 
 =field.onChange=
 
