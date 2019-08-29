@@ -75,7 +75,14 @@
 
 =Разное=
 
-Помимо вышеописанного, опция <code>onRefresh</code> доопределяется таким образом, что:
+Всем полям типа <code>date</code> добавляется класс <code>w2ui-input-date</code>. Ни в базовой w2ui, ни в данной 
+библиотеке он не определён. Его рекомендуется добавить в CSS приложения в следующем виде:
+
+ .w2ui-field input.w2ui-input.w2field.w2ui-input-date {
+   width:67px !important;
+ }
+
+Опция <code>onRefresh</code>, помимо описанного в предыдущем разделе, доопределяется таким образом, что:
 * значения полей <code>date</code> и <code>datetime</code>, имеющие js-тип <code>Date</code>, приводятся к формату ДД.ММ.ГГГГ;
 * для полей <code>checkbox</code> применяется установленное значение опции <code>disabled</code> (чего не происходит в w2ui по умолчанию);
 * для всех кнопок в области <code>.w2ui-buttons</code> пересчитывается видимость в соответствии с [https://github.com/do-/elu.js/wiki/to_fill#dataoff__dataon__dataroles_ атрибутами <code>data-on</code> / <code>data-off</code>].
