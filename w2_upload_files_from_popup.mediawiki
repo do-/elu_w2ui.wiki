@@ -15,6 +15,8 @@
 
 По окончании процедуры popup остаётся заблокированным: как именно обновлять экран — дело вызывающего блока.
 
+Результат, доступный для получения посредством await -- список id файлов (то, что вернули create-запросы и было использовано по ходу update-запросов).
+
 Пример:
 
     var v = w2_popup_form ().values ()
@@ -22,5 +24,5 @@
     if (v.date_    == null) die ('date_', 'Укажите, пожалуйста, дату документа')
     // ... прочие проверки
     let data = await response ({type: 'precepts', action: 'create', id: null}, {data: v})           
-    await w2_upload_files_from_popup ({type: 'precept_files', data: {uuid_precept: data.id}})    
+    let ids = await w2_upload_files_from_popup ({type: 'precept_files', data: {uuid_precept: data.id}})    
     w2_close_popup_reload_grid ()
