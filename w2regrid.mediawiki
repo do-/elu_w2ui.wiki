@@ -24,3 +24,9 @@
 Параметр <code>voc</code> можно использовать и в качестве источника данных для редактируемых полей:
 
  {field: "id_role", caption: "Роль", voc: data.roles, editable: {type: 'list'}} // items вычисляется автоматически
+
+Аналогично указывается и словарь опций для полей расширенного поиска типа <code>list</code> и <code>enum</code>:
+
+ searches: [
+  {field: 'id_org', caption: 'Организация', type: 'enum', voc: data.orgs},
+ ],
