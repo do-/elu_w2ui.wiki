@@ -86,3 +86,13 @@
     contracts: {filter: r => parseInt (r.status) < 40},
   }
 </pre>
+
+=Текст опций=
+
+По умолчанию <code>add_vocabularies</code> копирует в поле <code>text</code> (требуемое API w2ui) значение поля <code>label</code> (стандартного для elu). Для некоторых словарей может иметь смысл брать надписи из другого поля:
+
+    regions: {label: 'label_short'},
+
+или вообще формировать их произвольной функцией:
+
+    orgs: {get_text: r => `${r.label} (${r.inn} / ${r.kpp})`},
