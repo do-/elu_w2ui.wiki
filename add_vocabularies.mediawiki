@@ -91,8 +91,23 @@
 
 По умолчанию <code>add_vocabularies</code> копирует в поле <code>text</code> (требуемое API w2ui) значение поля <code>label</code> (стандартного для elu). Для некоторых словарей может иметь смысл брать надписи из другого поля:
 
-    regions: {label: 'label_short'},
+ regions: {label: 'label_short'},
 
 или вообще формировать их произвольной функцией:
 
-    orgs: {get_text: r => `${r.label} (${r.inn} / ${r.kpp})`},
+ orgs: {get_text: r => `${r.label} (${r.inn} / ${r.kpp})`},
+
+=Значения id=
+
+Как и в случае с <code>text</code>, для <code>id</code> можно указывать другое имя поля:
+
+ users: {id: 'uuid'},
+
+или произвольную функцию, формирующую значения:
+
+ orgs: {get_id: r => r.inn + r.kpp},
+
+Специальная опция <code>id_to_string</code> предусмотрена для преобразования числовых значений <code>id</code> в строковые: в частности, <code>0</code> в <code>"0"</code>.
+
+ voc_fee_account_legal_status : {id_to_string : 1},
+
