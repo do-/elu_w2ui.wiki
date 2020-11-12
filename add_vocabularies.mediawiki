@@ -109,5 +109,6 @@
 
 Специальная опция <code>id_to_string</code> предусмотрена для преобразования числовых значений <code>id</code> в строковые: в частности, <code>0</code> в <code>"0"</code>.
 
- voc_fee_account_legal_status : {id_to_string : 1},
+ voc_fee_account_legal_status : {id_to_string : 1}
 
+Данное преобразование требуется в тех случаях, когда словаре есть запись с <code>id=0</code>
