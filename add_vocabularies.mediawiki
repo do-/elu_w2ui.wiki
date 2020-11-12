@@ -8,19 +8,12 @@
 Пример:
 
 <pre>
-            add_vocabularies (data, {
-                voc_commissioning_act_status: {},
-                voc_act_types: {},
-                voc_act_call_types: {},
-                voc_payment_status: {},
-                voc_contract_type: {},
-                voc_contract_wf: {},
-                voc_contract_conclusion_basis: {},
-                orgs_municipal: {},
-                voc_amendment_types: {},
-                voc_work_type_groups: {},
-                voc_work_prj_status: {},
-            })
+  add_vocabularies (data, {
+    voc_fee_account_legal_status : {id_to_string: 1},
+    voc_spec_account_types       : {get_id: r => r.code},
+    regions                      : {label: label_short},
+    orgs                         : {get_text: r => `${r.label} (${r.inn} / ${r.kpp})`},
+  })
 </pre>
 
 Наборы опций пусты, значение имеют только имена справочников.
@@ -58,7 +51,8 @@
 Таким образом, после обработки поля <code>voc_some_thing</code> для <code>list</code> и enum <code>w2ui</code> можно использовать <code>data.voc_some_thing.items</code>. 
 
 Кроме того, для каждого значения <code>id</code> данного справочника соответствующую надпись можно получить как <code>data.voc_some_thing [id]</code>.
-
+=Фильтрация=
 Отметим обработку записи с логически истинным значением поля <code>fake</code> в вышеприведённом примере: она исключается из <code>list</code>, но присутствует в словаре. Таким образом помечаются строки справочников, которые:
 * нельзя использовать для ввода новых данных (и поэтому надо фильтровать в <code>items</code>), 
 * но можно встретить в архивных записях (и, соответственно, необходимо расшифровывать по полному словарю).
+
