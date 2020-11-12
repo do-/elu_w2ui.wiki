@@ -9,10 +9,15 @@
 
 <pre>
   add_vocabularies (data, {
-    voc_fee_account_legal_status : {id_to_string: 1},
-    voc_spec_account_types       : {get_id: r => r.code},
-    regions                      : {label: label_short},
-    orgs                         : {get_text: r => `${r.label} (${r.inn} / ${r.kpp})`},
+
+    voc_doc_types                : {}, // всё по умолчанию
+
+    regions                      : {label        : 'label_short'},
+    orgs                         : {get_text     : r => `${r.label} (${r.inn} / ${r.kpp})`},
+
+    voc_fee_account_legal_status : {id_to_string : 1},
+    voc_spec_account_types       : {get_id       : r => r.code},
+
   })
 </pre>
 
