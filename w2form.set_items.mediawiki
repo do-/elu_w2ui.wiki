@@ -3,12 +3,12 @@
 Поэтому в рамках elu_w2ui у w2form появился метод <code>set_items</code>, который устанавливает указанному полю заданный список значений:
 
 <pre>
-  let {file_name, file_size, file_type, file_ts} = f.record
+let {file_name, file_size, file_type, file_ts} = f.record
 
-  f.set_items ('file', [{
-    name: file_name, 
-    size: file_size, 
-    type: file_type, 
-    modified: new Date (file_ts)
-  }])
+f.set_items ('file', [{
+  name: file_name, 
+  size: file_size, 
+  type: file_type, 
+  modified: new Date (file_ts)
+}])
 </pre>
