@@ -1,0 +1,18 @@
+Асинхронная функция, показывающая [http://w2ui.com/web/docs/1.5/w2popup.message <code>w2popup.message</code>] с заданными опциями и возвращающая <code>id</code> кнопки, которую в результате нажмёт пользователь.
+
+В отличие от исходной функции <code>w2popup.message</code>, список <code>buttons</code> должен содержать не готовые строки HTML, а объекты <code>{id, label}</code>.
+
+Пример:
+
+<pre>
+let what = await w2_msg_box ({	
+  body: '<center><br>Данная версия не является последней.<br>Выберите вариант сохранения.</center>',
+  width: 600,
+  height: 130,
+  buttons: [
+    {id: 'one',       label: 'Изменить только текущую версию'},
+    {id: 'following', label: 'Изменить эту и последующие'},
+    {id: 'none',      label: 'Отмена'},
+  ]
+}); if (what == 'none') return
+</pre>
