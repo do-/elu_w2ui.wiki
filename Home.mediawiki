@@ -32,8 +32,11 @@ elu_w2ui -- набор функций для использования elu.js �
 =Поля=
 * [[voc]] — поле с выбором из w2grid
 
+=Popup=
+* [[w2_msg_box]] — диалоговое окно с произвольным набором кнопок
+* [[w2_close_popup_reload_grid]] — закрытие popup с обновлением таблицы
+
 =Прочее=
 * unlockAll — отмена всех [http://w2ui.com/web/docs/1.5/w2utils.lock w2utils.lock()] в окне
 * [[w2_waiting_panel]] — обнаружение и разблокировка панели со значком ожидания
-* [[w2_close_popup_reload_grid]] — закрытие popup с обновлением таблицы
 * [[w2_confirm_open_tab]] — открытие вкладки для созданного объекта
